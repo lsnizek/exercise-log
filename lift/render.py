@@ -7,7 +7,7 @@ import sys
 import unidecode
 import xml.etree.ElementTree
 
-order = ['squat', 'press', 'bench', 'pull-up', 'dip', 'deadlift', 'clean']
+order = ['squat', 'press', 'bench', 'pull-up', 'dip', 'deadlift', 'clean', 'snatch']
 
 ##############################################################################
 # HTML common
@@ -188,7 +188,8 @@ def landing(files, title, url_generator):
       #ex0             { background: #DBDBDB; }
       #ex1, #ex2,
         #ex3, #ex4     { background: #C9C9C9; }
-      #ex5, #ex6       { background: #B8B8B8; }
+      #ex5, #ex6,
+        #ex7           { background: #B8B8B8; }
     </style>''')
     print('</head><body>')
 
@@ -285,7 +286,8 @@ def database(files):
             'pull-up': -1.0,
             'dip': -1.0,
             'deadlift': -1.0,
-            'clean': -1.0
+            'clean': -1.0,
+            'snatch': -1.0
         }
         for l in s['lifts']:
             assert l['kind'] in lifts
@@ -301,7 +303,8 @@ def database(files):
             lifts['pull-up'],
             lifts['dip'],
             lifts['deadlift'],
-            lifts['clean']
+            lifts['clean'],
+            lifts['snatch']
         ])
 
 ##############################################################################
